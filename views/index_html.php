@@ -4,7 +4,7 @@ $e = fn($text) => ArcheologieView::e($text);
 $rows = $this->getVar('rows');
 $settings = $this->getVar('settings');
 $last = (int)$this->getVar('last_full_run');
-$commune = ($settings['commune_element'] !== ''); $year = ($settings['year_element'] !== '');
+$commune = !empty($settings['place_column']); $year = ($settings['year_element'] !== '');
 print ArcheologieView::style();
 ?>
 <div class="arPage">

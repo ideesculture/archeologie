@@ -37,7 +37,7 @@ class archeologiePlugin extends BaseApplicationPlugin {
 		return $settings[$path] = [
 			'enabled' => (bool)$scalar('enabled'),
 			'operation_types' => $list('operation_types'), 'operation_relationship' => $scalar('operation_relationship'),
-			'commune_element' => $scalar('commune_element'), 'year_element' => $scalar('year_element'),
+			'place_column' => (bool)$scalar('place_column'), 'place_relationship' => $scalar('place_relationship'), 'year_element' => $scalar('year_element'),
 			'dirty_after_save' => (int)$scalar('dirty_after_save'), 'dirty_per_run' => (int)($scalar('dirty_per_run') ?: 500),
 			'full_run_hour' => min(23, max(0, (int)$scalar('full_run_hour'))), 'check_each_run' => (bool)$scalar('check_each_run')
 		];

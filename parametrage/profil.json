@@ -4,24 +4,22 @@
  ],
  "relationship_types": [
   {"table": "ca_entities_x_collections", "code": "archeo_operateur", "label": "est l'opérateur de", "label_reverse": "a pour opérateur"},
-  {"table": "ca_entities_x_collections", "code": "archeo_responsable", "label": "est le responsable de", "label_reverse": "a pour responsable"}
+  {"table": "ca_entities_x_collections", "code": "archeo_responsable", "label": "est le responsable de", "label_reverse": "a pour responsable"},
+  {"table": "ca_entities_x_collections", "code": "archeo_tutelle", "label": "est le service de tutelle de", "label_reverse": "a pour service de tutelle"}
  ],
  "elements": [
   {"code": "archeo_type_operation", "label": "Type d'opération", "datatype": "list", "list": "archeo_types_operation", "table": "ca_collections", "types": ["operation"]},
-  {"code": "archeo_commune", "label": "Commune", "datatype": "text", "table": "ca_collections", "types": ["operation"]},
-  {"code": "archeo_lieu_dit", "label": "Lieu-dit", "datatype": "text", "table": "ca_collections", "types": ["operation"]},
   {"code": "archeo_annee", "label": "Année", "datatype": "date", "table": "ca_collections", "types": ["operation"]},
   {"code": "archeo_reference", "label": "Référence de l'opération", "datatype": "text", "table": "ca_collections", "types": ["operation"]},
-  {"code": "archeo_tutelle", "label": "Service de tutelle", "datatype": "text", "table": "ca_collections", "types": ["operation"]},
   {"code": "archeo_us", "label": "US (unité stratigraphique)", "datatype": "text", "table": "ca_objects", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"]}
  ],
  "uis": [
   {"code": "idc_operation_ui", "label": "Opérations archéologiques", "table": "ca_collections", "types": ["operation"], "screens": [
-   {"idno": "operation", "label": "Opération", "types": ["operation"], "bundles": [{"name": "idno", "label": "Code de l'opération"}, {"name": "preferred_labels", "label": "Nom"}, "archeo_type_operation", "archeo_commune", "archeo_lieu_dit", "archeo_annee", "archeo_reference", "archeo_tutelle", {"name": "ca_entities", "label": "Opérateur et responsable", "settings": {"restrict_to_relationship_types": ["archeo_operateur", "archeo_responsable"]}}, "note"]},
+   {"idno": "operation", "label": "Opération", "types": ["operation"], "bundles": [{"name": "idno", "label": "Code de l'opération"}, {"name": "preferred_labels", "label": "Nom"}, "archeo_type_operation", {"name": "ca_places", "label": "Commune et lieu-dit"}, "archeo_annee", "archeo_reference", {"name": "ca_entities", "label": "Opérateur, responsable et service de tutelle", "settings": {"restrict_to_relationship_types": ["archeo_operateur", "archeo_responsable", "archeo_tutelle"]}}, "note"]},
    {"idno": "operation_mobilier", "label": "Mobilier et contenants", "types": ["operation"], "bundles": [{"name": "ca_objects", "label": "Mobilier, documentation et contenants de l'opération"}]}
   ]},
   {"code": "idc_archeo_ui", "label": "Mobilier archéologique", "table": "ca_objects", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"], "screens": [
-   {"idno": "archeo", "label": "Description", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"], "bundles": [{"name": "idno", "label": "Numéro"}, {"name": "preferred_labels", "label": "Désignation"}, {"name": "ca_collections", "label": "Opération"}, "archeo_us", "contexte_archeo", "description", "dimensions", "obj_etat_courant", {"name": "history_tracking_chronology", "label": "Emplacement"}, "note"]},
+   {"idno": "archeo", "label": "Description", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"], "bundles": [{"name": "idno", "label": "Numéro"}, {"name": "preferred_labels", "label": "Désignation"}, {"name": "ca_collections", "label": "Opération"}, "archeo_us", "contexte_archeo", "site_nom", "site_numero", "preci_decouverte", "description", "dimensions", "obj_etat_courant", {"name": "history_tracking_chronology", "label": "Emplacement"}, "note"]},
    {"idno": "archeo_media", "label": "Média", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"], "bundles": ["ca_object_representations"]}
   ]}
  ]

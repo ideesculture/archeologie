@@ -36,16 +36,17 @@ Le plugin lit ces codes dans sa configuration ; rien n'est désigné par un num�
 |---|---|
 | Type de collection « Opération archéologique » | `operation` |
 | Relation contenant → opération (`ca_objects_x_collections`) | `part_of` |
-| Champs de l'opération affichés dans la liste | `archeo_commune`, `archeo_annee` |
+| Colonne « Commune » de la liste | les lieux liés à l'opération (`place_column`, `place_relationship`) |
+| Champ affiché comme année dans la liste | `archeo_annee` |
 
 Le dossier `parametrage/` décrit le socle posé sur le profil Musées de France v4 :
 
 - `types.json` : le type de collection `operation` et quatre types d'objet (`lot_mobilier`,
   `isolat`, `prelevement`, `archive_fouille`) ;
-- `profil.json` : champs de l'opération (type, commune, lieu-dit, année, référence de l'opération,
-  service de tutelle), relations opérateur et responsable, champ « US » des objets, et les deux
-  écrans de saisie ;
-- `france.json` : libellés « Numéro OA » et « Service régional de l'archéologie (SRA) » ;
+- `profil.json` : champs de l'opération (type, année, référence de l'opération), relations
+  opérateur, responsable et service de tutelle, champ « US » des objets, et les deux écrans de
+  saisie ;
+- `france.json` : libellés « Numéro OA » et « Opérateur, responsable et SRA » ;
 - `wallonie.json` : libellés wallons, et l'écran « Inventaire du dépôt agréé » (catégorie,
   propriétaire, provenance, état de conservation). **La liste des catégories est livrée vide** :
   les cinq intitulés de l'article R.76-1 du Code wallon du Patrimoine restent à saisir.
@@ -53,9 +54,17 @@ Le dossier `parametrage/` décrit le socle posé sur le profil Musées de France
 Ces fichiers sont des spécifications pour l'outil de paramétrage d'idéesculture ; ils servent
 aussi de référence pour reporter le socle dans un profil d'installation.
 
-La référence de l'opération et le service de tutelle sont deux champs génériques : leur libellé
-se règle sur l'écran de saisie de chaque instance, et un champ se retire de l'écran quand il ne
-sert pas.
+Le socle réutilise ce que le profil porte déjà, sans champ parallèle :
+
+- la commune et le lieu-dit de l'opération sont des **lieux** liés à l'opération (relation
+  `location` du profil), pas des champs texte ;
+- le service de tutelle est une **entité** liée à l'opération (relation `archeo_tutelle`), comme
+  l'opérateur et le responsable ;
+- l'écran du mobilier reprend les champs du profil `site_nom`, `site_numero`, `preci_decouverte`,
+  `contexte_archeo`, `description`, `dimensions`, `obj_etat_courant` et `note`.
+
+La référence de l'opération est un champ générique : son libellé se règle sur l'écran de saisie de
+chaque instance.
 
 ## Installation
 

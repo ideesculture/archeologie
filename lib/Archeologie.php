@@ -222,6 +222,26 @@ class Archeologie {
 		return $out;
 	}
 	# -------------------------------------------------------
+	/** Names of the places related to the operations: collection_id => [name, ...] */
+	private function placeNames(array $ids) : array {
+		$out = [];
+		if (!sizeof($ids)) { return $out; }
+		$params = [$ids]; $type_sql = '';
+		if (($code = (string)$this->settings['place_relationship']) !== '') {
+			$t_rel_type = new ca_relationship_types();
+			if (!($type_id = (int)$t_rel_type->getRelationshipTypeID('ca_places_x_collections', $code))) { return $out; }
+			$type_sql = ' AND x.type_id = ?'; $params[] = $type_id;
+		}
+		$qr = $this->db->query("
+			SELECT x.collection_id, p.place_id, MIN(l.name) name FROM ca_places_x_collections x
+			INNER JOIN ca_places p ON p.place_id = x.place_id AND p.deleted = 0
+			LEFT JOIN ca_place_labels l ON l.place_id = p.place_id AND l.is_preferred = 1
+			WHERE x.collection_id IN (?)".$type_sql." GROUP BY x.collection_id, p.place_id ORDER BY x.relation_id
+		", $params);
+		while ($qr->nextRow()) { if (($name = trim((string)$qr->get('name'))) !== '') { $out[(int)$qr->get('collection_id')][] = $name; } }
+		return $out;
+	}
+	# -------------------------------------------------------
 	/** Every operation with its volume, by code: [[collection_id, idno, name, commune, year, m3, containers, unmeasured, computed_at], ...] */
 	public function operations() : array {
 		if (!sizeof($types = $this->operationTypeIds())) { return []; }
@@ -239,9 +259,8 @@ class Archeologie {
 				'm3' => $installed && ($qr->get('computed_at') !== null) ? (float)$qr->get('m3') : null, 'containers' => $installed ? (int)$qr->get('containers') : 0,
 				'unmeasured' => $installed ? (int)$qr->get('unmeasured') : 0, 'computed_at' => $installed ? (int)$qr->get('computed_at') : 0, 'commune' => '', 'year' => ''];
 		}
-		foreach (['commune' => 'commune_element', 'year' => 'year_element'] as $key => $setting) {
-			foreach ($this->fieldValues($this->settings[$setting], array_keys($rows)) as $id => $value) { $rows[$id][$key] = $value; }
-		}
+		foreach ($this->fieldValues($this->settings['year_element'], array_keys($rows)) as $id => $value) { $rows[$id]['year'] = $value; }
+		if (!empty($this->settings['place_column'])) { foreach ($this->placeNames(array_keys($rows)) as $id => $names) { $rows[$id]['commune'] = join(', ', $names); } }
 		return array_values($rows);
 	}
 	# -------------------------------------------------------
