@@ -1,0 +1,7 @@
+[
+ {"list": "collection_types", "idno": "operation", "label": "Opération archéologique", "plural": "Opérations archéologiques", "enabled": 1},
+ {"list": "object_types", "idno": "lot_mobilier", "label": "Lot de mobilier", "plural": "Lots de mobilier", "enabled": 1},
+ {"list": "object_types", "idno": "isolat", "label": "Isolat", "plural": "Isolats", "enabled": 1},
+ {"list": "object_types", "idno": "prelevement", "label": "Prélèvement", "plural": "Prélèvements", "enabled": 1},
+ {"list": "object_types", "idno": "archive_fouille", "label": "Archive de fouille", "plural": "Archives de fouille", "enabled": 1}
+]

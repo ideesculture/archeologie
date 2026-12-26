@@ -1,0 +1,94 @@
+# archeologie
+
+Plugin CollectiveAccess Providence pour les structures où **arrivent** les collections
+archéologiques : services régionaux, dépôts, musées de site.
+
+Première version : le **volume total des contenants de chaque opération**. Les fonctions communes
+(contenants, taux d'occupation des réserves) sont dans les plugins `contenants` et `occupation` du
+dépôt `providencePlugins`.
+
+Licence : GNU GPL version 3 (fichier `LICENSE`).
+
+## Ce que fait le plugin
+
+- **Volume de l'opération**, dans la colonne de gauche de sa fiche : mètres cubes, nombre de
+  contenants, contenants sans mesure, date du calcul.
+- **Outils > Opérations archéologiques** : la liste des opérations avec commune, année, volume,
+  contenants et total ; bouton « Nouvelle opération ».
+- **Contenants sans mesure** d'une opération.
+
+Le volume additionne les mesures des contenants rattachés à l'opération, avec les règles du plugin
+`occupation` : un contenant qui a hauteur, largeur et profondeur compte pour lui-même et ce qu'il
+contient est ignoré ; un contenant sans hauteur (palette) compte pour les contenants placés
+directement dedans ; un contenant sans mesure et sans contenant à l'intérieur est signalé à part.
+Seuls les contenants sont mesurés : un lot de mobilier sans contenant ne pèse rien.
+
+Le calcul se fait en tâche de fond, dans une table du plugin. La fiche de l'opération n'est jamais
+enregistrée par le calcul. Un contenant rattaché, mesuré ou emboîté met le volume à jour en
+quelques secondes ; une suppression est rattrapée au passage suivant de la tâche de fond
+(`caUtils process-task-queue`), et un passage complet a lieu une fois par jour.
+
+## Ce que le profil doit porter
+
+Le plugin lit ces codes dans sa configuration ; rien n'est désigné par un numéro.
+
+| Élément | Code livré |
+|---|---|
+| Type de collection « Opération archéologique » | `operation` |
+| Relation contenant → opération (`ca_objects_x_collections`) | `part_of` |
+| Champs de l'opération affichés dans la liste | `archeo_commune`, `archeo_annee` |
+
+Le dossier `parametrage/` décrit le socle posé sur le profil Musées de France v4 :
+
+- `types.json` : le type de collection `operation` et quatre types d'objet (`lot_mobilier`,
+  `isolat`, `prelevement`, `archive_fouille`) ;
+- `profil.json` : champs de l'opération (type, commune, lieu-dit, année, référence de l'opération,
+  service de tutelle), relations opérateur et responsable, champ « US » des objets, et les deux
+  écrans de saisie ;
+- `france.json` : libellés « Numéro OA » et « Service régional de l'archéologie (SRA) » ;
+- `wallonie.json` : libellés wallons, et l'écran « Inventaire du dépôt agréé » (catégorie,
+  propriétaire, provenance, état de conservation). **La liste des catégories est livrée vide** :
+  les cinq intitulés de l'article R.76-1 du Code wallon du Patrimoine restent à saisir.
+
+Ces fichiers sont des spécifications pour l'outil de paramétrage d'idéesculture ; ils servent
+aussi de référence pour reporter le socle dans un profil d'installation.
+
+La référence de l'opération et le service de tutelle sont deux champs génériques : leur libellé
+se règle sur l'écran de saisie de chaque instance, et un champ se retire de l'écran quand il ne
+sert pas.
+
+## Installation
+
+```bash
+ln -s /chemin/vers/archeologie /chemin/vers/providence/app/plugins/archeologie
+```
+
+Le plugin `occupation` doit être présent dans `app/plugins/` : il porte les règles de mesure.
+
+Le plugin est **désactivé par défaut** : créer `conf/local/archeologie.conf` (non versionné) avec
+`enabled = 1` et les clés qui diffèrent de `conf/archeologie.conf`. Ses trois tables
+(`plugin_archeologie_volumes`, `plugin_archeologie_dirty`, `plugin_archeologie_unmeasured`) sont
+créées à la première ouverture de l'écran ou au premier passage de la tâche de fond.
+
+## Droits
+
+| Action de rôle | Effet |
+|---|---|
+| `can_view_archeologie` | liste, ligne de la fiche opération, entrée du menu Outils |
+| `can_recompute_archeologie` | bouton « Tout recalculer maintenant » |
+
+Une opération que l'utilisateur ne peut pas lire n'apparaît pas dans la liste.
+
+## Limites connues
+
+- Les versements (une ligne par arrivage) et la prévision d'occupation ne sont pas dans cette
+  version.
+- Wallonie : seuls les champs existent ; ni export annuel, ni liste des fiches incomplètes.
+- Pas de versement sortant, de statut d'opération calculé ni de verrouillage.
+- Le menu « Nouveau » d'une instance peut ne pas proposer le type Opération : la création passe
+  alors par le bouton de la liste.
+- Le message affiché quand le plugin `occupation` est absent n'a pas été essayé à l'écran.
+
+## Compatibilité
+
+Providence 2.0.12, PHP 8.4.

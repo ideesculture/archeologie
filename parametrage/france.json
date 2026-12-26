@@ -1,0 +1,7 @@
+{
+ "uis": [
+  {"code": "idc_operation_ui", "existing": true, "label": "", "table": "ca_collections", "screens": [
+   {"idno": "operation", "label": "", "bundles": ["idno", "preferred_labels", "archeo_type_operation", "archeo_commune", "archeo_lieu_dit", "archeo_annee", {"name": "archeo_reference", "label": "Numéro OA"}, {"name": "archeo_tutelle", "label": "Service régional de l'archéologie (SRA)"}, "ca_entities", "note"]}
+  ]}
+ ]
+}

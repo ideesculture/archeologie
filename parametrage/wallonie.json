@@ -1,0 +1,17 @@
+{
+ "lists": [
+  {"code": "archeo_categories_depot", "label": "Catégories de biens archéologiques (dépôt agréé, Wallonie)", "default": false, "values": {}}
+ ],
+ "elements": [
+  {"code": "archeo_categorie", "label": "Catégorie de bien", "datatype": "list", "list": "archeo_categories_depot", "table": "ca_objects", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"]},
+  {"code": "archeo_provenance", "label": "Provenance", "datatype": "text", "table": "ca_objects", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"]}
+ ],
+ "uis": [
+  {"code": "idc_operation_ui", "existing": true, "label": "", "table": "ca_collections", "screens": [
+   {"idno": "operation", "label": "", "bundles": ["idno", "preferred_labels", "archeo_type_operation", "archeo_commune", "archeo_lieu_dit", "archeo_annee", {"name": "archeo_reference", "label": "Autorisation d'opération archéologique"}, {"name": "archeo_tutelle", "label": "Agence wallonne du Patrimoine (AWaP)"}, "ca_entities", "note"]}
+  ]},
+  {"code": "idc_archeo_ui", "existing": true, "label": "", "table": "ca_objects", "screens": [
+   {"idno": "archeo_depot_agree", "label": "Inventaire du dépôt agréé", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"], "bundles": ["archeo_categorie", {"name": "ca_entities", "label": "Propriétaire", "settings": {"restrict_to_relationship_types": ["origine_proprietaire"]}}, "archeo_provenance", {"name": "obj_etat_courant", "label": "État de conservation"}]}
+  ]}
+ ]
+}
