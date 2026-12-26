@@ -17,6 +17,13 @@ Licence : GNU GPL version 3 (fichier `LICENSE`).
   contenants et total ; bouton « Nouvelle opération ».
 - **Contenants sans mesure** d'une opération.
 
+Avec le plugin `entrees` (providencePlugins), l'opération porte un bloc répétable « Versement », une
+ligne par arrivage : numéro, versé par, date prévue, date de réception, quantité annoncée, nombre de
+contenants, emplacement visé, document, note. La colonne de gauche compare alors le total annoncé
+des versements reçus aux contenants de l'opération. Avec le plugin `occupation`, la « Date de sortie
+prévue » de l'opération retire ses contenants de la prévision à partir de cette date
+(clé `planned_exits` de `occupation.conf`).
+
 Le volume additionne les mesures des contenants rattachés à l'opération, avec les règles du plugin
 `occupation` : un contenant qui a hauteur, largeur et profondeur compte pour lui-même et ce qu'il
 contient est ignoré ; un contenant sans hauteur (palette) compte pour les contenants placés
@@ -44,8 +51,8 @@ Le dossier `parametrage/` décrit le socle posé sur le profil Musées de France
 - `types.json` : le type de collection `operation` et quatre types d'objet (`lot_mobilier`,
   `isolat`, `prelevement`, `archive_fouille`) ;
 - `profil.json` : champs de l'opération (type, année, référence de l'opération), relations
-  opérateur, responsable et service de tutelle, champ « US » des objets, et les deux écrans de
-  saisie ;
+  opérateur, responsable et service de tutelle, bloc « Versement » et date de sortie prévue (écran
+  « Versements »), champ « US » des objets, et les écrans de saisie ;
 - `france.json` : libellés « Numéro OA » et « Opérateur, responsable et SRA » ;
 - `wallonie.json` : libellés wallons, et l'écran « Inventaire du dépôt agréé » (catégorie,
   propriétaire, provenance, état de conservation). **La liste des catégories est livrée vide** :
