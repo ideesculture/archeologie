@@ -104,6 +104,14 @@
      }
     },
     {
+     "code": "archeo_vers_emplacement",
+     "label": "Emplacement visé",
+     "datatype": "storagelocation",
+     "settings": {
+      "fieldWidth": "260px"
+     }
+    },
+    {
      "code": "archeo_vers_date_prevue",
      "label": "Date prévue",
      "datatype": "date",
@@ -120,6 +128,11 @@
      "settings": {
       "fieldWidth": 14
      }
+    },
+    {
+     "code": "archeo_vers_document",
+     "label": "Document (bordereau, listing, courrier)",
+     "datatype": "media"
     },
     {
      "code": "archeo_vers_quantite",
@@ -140,19 +153,6 @@
      "width": 8
     },
     {
-     "code": "archeo_vers_emplacement",
-     "label": "Emplacement visé",
-     "datatype": "storagelocation",
-     "settings": {
-      "fieldWidth": "260px"
-     }
-    },
-    {
-     "code": "archeo_vers_document",
-     "label": "Document (bordereau, listing, courrier)",
-     "datatype": "media"
-    },
-    {
      "code": "archeo_vers_note",
      "label": "Note (réserves à la réception)",
      "datatype": "text",
@@ -165,7 +165,7 @@
     }
    ],
    "settings": {
-    "lineBreakAfterNumberOfElements": 4
+    "lineBreakAfterNumberOfElements": 3
    }
   },
   {

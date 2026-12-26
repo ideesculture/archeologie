@@ -18,8 +18,8 @@ Licence : GNU GPL version 3 (fichier `LICENSE`).
 - **Contenants sans mesure** d'une opération.
 
 Avec le plugin `entrees` (providencePlugins), l'opération porte un bloc répétable « Versement », une
-ligne par arrivage : numéro, versé par, date prévue, date de réception, quantité annoncée, nombre de
-contenants, emplacement visé, document, note. La colonne de gauche compare alors le total annoncé
+ligne par arrivage, saisie sur quatre lignes : numéro, versé par, emplacement visé ; date prévue,
+date de réception, document ; quantité annoncée, unité, nombre de contenants ; note. La colonne de gauche compare alors le total annoncé
 des versements reçus aux contenants de l'opération. Avec le plugin `occupation`, la « Date de sortie
 prévue » de l'opération retire ses contenants de la prévision à partir de cette date
 (clé `planned_exits` de `occupation.conf`).
