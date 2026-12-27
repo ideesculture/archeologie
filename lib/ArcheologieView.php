@@ -16,6 +16,8 @@ class ArcheologieView {
 			.arPage td.arNumber, .arPage th.arNumber { text-align: right; white-space: nowrap; }
 			.arPage tfoot td { font-weight: 700; border-top: 2px solid #999; }
 			.arButton { display: inline-block; padding: 7px 14px; border: 0; border-radius: 3px; background: #1b6f7a; color: #fff; font-size: 13px; cursor: pointer; text-decoration: none; }
+			/* a button written as a link keeps its white text whatever the colour the theme gives to links */
+			.arPage a.arButton, .arPage a.arButton:link, .arPage a.arButton:visited { color: #fff; }
 			.arButton:hover, .arButton:focus { background: #14545d; color: #fff; }
 			.arMessage { padding: 8px 10px; margin: 10px 0; border: 1px solid #ccc; border-left: 4px solid #a15c00; background: #fff6e0; }
 			@media screen and (max-width: 640px) { .arNarrowHide { display: none; } }
