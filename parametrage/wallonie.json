@@ -1,6 +1,6 @@
 {
  "lists": [
-  {"code": "archeo_categories_depot", "label": "Catégories de biens archéologiques (dépôt agréé, Wallonie)", "default": false, "values": {}}
+  {"code": "archeo_categories_depot", "label": "Catégories de biens archéologiques (dépôt agréé, Wallonie)", "default": false, "values": {"c1": "C.1 Métaux", "c2": "C.2 Matières organiques (bois, cuir, textile, vannerie, papier, ambre, os et ivoire travaillés, verre)", "c3": "C.3 Enduits peints, pierre ou terre cuite polychromes, terre crue", "c4": "C.4 Lapidaire et lithique (hors pierres sensibles de type « pierre de sable »)", "c5": "C.5 Autres biens archéologiques"}}
  ],
  "elements": [
   {"code": "archeo_categorie", "label": "Catégorie de bien", "datatype": "list", "list": "archeo_categories_depot", "table": "ca_objects", "types": ["lot_mobilier", "isolat", "prelevement", "archive_fouille"]},
