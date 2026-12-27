@@ -168,4 +168,14 @@ class archeologiePlugin extends BaseApplicationPlugin {
 		];
 	}
 	# -------------------------------------------------------
+	/** Left column of the screens of the plugin (action Info of their controller) */
+	public function hookRenderWidgets($pa_widgets_config) {
+		$pa_widgets_config['archeologieInfo'] = [
+			'domain' => ['module' => 'archeologie', 'controller' => 'Operations'],
+			'handler' => ['module' => 'archeologie', 'controller' => 'Operations', 'action' => 'Info', 'isplugin' => true],
+			'requires' => [], 'parameters' => []
+		];
+		return $pa_widgets_config;
+	}
+	# -------------------------------------------------------
 }

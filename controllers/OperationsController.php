@@ -88,4 +88,9 @@ class OperationsController extends ActionController {
 		$this->response->setRedirect(caNavUrl($this->request, 'archeologie', 'Operations', 'Index'));
 	}
 	# -------------------------------------------------------
+	/** Left column of the screen: the picture of the plugin */
+	public function Info($pa_parameters) {
+		return $this->render('widget_info_html.php', true);
+	}
+	# -------------------------------------------------------
 }
