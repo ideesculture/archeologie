@@ -11,7 +11,7 @@ class ArcheologieView {
 			.arMuted { color: #555; }
 			.arScroll { overflow-x: auto; }
 			.arPage table { border-collapse: collapse; width: 100%; margin: 10px 0 14px 0; }
-			.arPage th, .arPage td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+			.arPage th, .arPage td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
 			.arPage th { background: #f2f2f2; }
 			.arPage td.arNumber, .arPage th.arNumber { text-align: right; white-space: nowrap; }
 			.arPage tfoot td { font-weight: 700; border-top: 2px solid #999; }
